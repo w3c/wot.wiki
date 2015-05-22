@@ -5,12 +5,12 @@
 
 We were looking for a tool to exchange the representations in a editable way which in the best case also allows for change tracking. Github wiki and Gravizo in combination with plantUML seem to offer what we were looking for. 
 
-Note: Some times the code inside DOT syntax contains chars (e.g., new lines) that the processor isn't able to sent to Gravizo properly, when this happen you can use a converter (http://www.gravizo.com/#converter). Use the result as url in your image tag.
+Note: Some times the code inside DOT syntax contains chars (e.g., new lines) that the processor isn't able to sent to Gravizo properly, when this happen you can use a converter ([http://www.gravizo.com/#converter](http://www.gravizo.com/#converter)). Use the result as url in your image tag.
 
 ## Architecture sketch
 
 
-![Alt text](http://g.gravizo.com/g?
+![Architecture sketch](http://g.gravizo.com/g?
 @startuml;
 component [WoT Servient];
 package "The classic Web" {;
@@ -29,11 +29,156 @@ end note;
 @enduml
 )
 
+*[DP] Feel free to comment on each sketch*
 
+
+
+## Real Things accessible via Servients in the Web
+
+### Principle Model
+
+![Virtual Instance](http://g.gravizo.com/g?
+@startuml;
+package "Virtual Instance" {;
+Servient -down- [Event Sources] ;
+Servient -down- [Recources] ;
+Servient -down- [Actions];
+};
+package "Real Thing" {;
+Mech_El_IF -down- [Sensors];
+Mech_El_IF -down- [State];
+Mech_El_IF -down- [Actors];
+};
+Sensors -up..> [Event Sources] : sensing;
+[Actions] ..> Actors;
+@enduml
+)
+
+
+### Real Implementations for legacy devices (e.g. a bluetooth lock)
+
+
+![RealBT](http://g.gravizo.com/g?
+@startuml;
+package "Virtual Lock Instance BT" {;
+LockServientBT - [Locking Event BT] ;
+LockServientBT - [Lock Position, Lock Usage BT] ;
+LockServientBT - [Lock Control BT];
+};
+package "BT GW" {;
+BT_V -up- [BT Adapter];
+};
+package "BTLock" {;
+LockIFM - [Lock Position Sensor BT];
+LockIFM - [Lock State BT];
+LockIFM - [Locking Motor BT];
+BT_L - [LockController];
+LockController - [Locking Motor BT];
+LockController - [Lock Position Sensor BT];
+};
+BT_L -up..> BT_V;
+[Lock Control BT] ..> [BT Adapter];
+[BT Adapter] ..> [Locking Event BT];
+@enduml
+)
+
+
+
+## How are things accessible from todays web
+
+### Client Side Scripting
+![ClientSideScripting](http://g.gravizo.com/g?
+<img src='http://g.gravizo.com/g?
+@startuml;
+package "Browser \n Web Client" {;
+[Browser Engine] -down- Client;
+[Browser Engine] -right- %28%29 ScriptAPI;
+[Client Side Script] -left- %28%29 ScriptAPI;
+};
+package "Virtual Instance" {;
+Servient -down- [Event Sources] ;
+Servient -down- [Resources] ;
+Servient -down- [Actions];
+};
+Client -down.. Servient;
+package "Real Thing" {;
+Mech_El_IF -down- [Sensors];
+Mech_El_IF -down- [State];
+Mech_El_IF -down- [Actors];
+};
+Sensors -up..> [Event Sources] : sensing;
+[Actions] ..> Actors : actuation;
+@enduml
+'>
+)
+
+
+### Servient Side Scripting (related to Device Driver Approach?)
+
+![ServientSideScripting](http://g.gravizo.com/g?
+<img src='http://g.gravizo.com/g?
+@startuml;
+package "Web Server" {;
+[Server Engine] -down- HTTPEndpoint;
+};
+package "Virtual Instance" {;
+Servient -down- [Event Sources] ;
+Servient -down- [Resources] ;
+Servient -down- [Actions];
+Servient -right- %28%29 ScriptAPI;
+[Servient Side Script] -left- %28%29 ScriptAPI;
+};
+HTTPEndpoint -down.. Servient;
+package "Real Thing" {;
+Mech_El_IF -down- [Sensors];
+Mech_El_IF -down- [State];
+Mech_El_IF -down- [Actors];
+};
+Sensors -up..> [Event Sources] : sensing;
+[Actions] ..> Actors : actuation;
+@enduml
+'>
+)
+
+## Real Things interacting via the Web
+
+![RealB](http://g.gravizo.com/g?
+@startuml;
+box "Virtual Instance A" %23LightBlue;
+entity EventSourceA1;
+entity ResourcesA;
+entity ActionA1;
+boundary ServientA;
+end box;
+box "Virtual Instance B" %23LightGreen;
+boundary ServientB;
+entity EventSourceB1;
+entity ResourcesB;
+entity ActionB1;
+end box;
+ServientB --> ServientA : Subscribe_EventA;
+EventSourceA1 --> ServientA : EventA;
+EventSourceA1 --> ResourcesA : EventA;
+ServientA --> ServientB : EventA;
+ServientB --> ActionB1 : TriggerB1;
+EventSourceB1 --> ResourcesB : SensedActionB1;
+@enduml
+)
+
+
+Needs further work:
+* All events, actions are mirrored as resource
+* To support late binding use pub/sub
+* Subscribe_EventA of B is not necessarily sent by B
+* Also enables proxies due to resource constraints of servients
+* Instance/logic binding events to actions
+* Example: Mapping to conrete protocol
+
+
+
+***
 
 # Demos how to use PlantUML
-
-
 
 ### Graphs
 
