@@ -1,6 +1,11 @@
+
 # Architecture model
 
-Note: Some times the code inside DOT syntax contains chars (e.g., new lines) that the processor isn't able to sent to Gravizo, when this happen you can use this converter to transform to Gravizo url and from Gravizo url to DOT syntax. Use the result as url in your image tag (Converter can be found on http://www.gravizo.com/).
+## Mode of use
+
+We were looking for a tool to exchange the representations in a editable way which in the best case also allows for change tracking. Github wiki and Gravizo in combination with plantUML seem to offer what we were looking for. 
+
+Note: Some times the code inside DOT syntax contains chars (e.g., new lines) that the processor isn't able to sent to Gravizo properly, when this happen you can use a converter (http://www.gravizo.com/#converter). Use the result as url in your image tag.
 
 ## Architecture sketch
 
@@ -26,10 +31,14 @@ end note;
 
 
 
-Use of PlantUML in Wiki...
+# Demos how to use PlantUML
+
+
+
+### Graphs
 
 ![Alt text](http://g.gravizo.com/g?
-  digraph G {
+  digraph Gdir {
     aize ="4,4";
     main [shape=box];
     main -> parse [weight=8];
@@ -45,3 +54,28 @@ Use of PlantUML in Wiki...
     execute -> compare;
   }
 )
+
+### UML
+
+
+![Alt text](http://g.gravizo.com/g?
+@startuml;
+actor User;
+participant "First Class" as A;
+participant "Second Class" as B;
+participant "Last Class" as C;
+User -> A: DoWork;
+activate A;
+A -> B: Create Request;
+activate B;
+B -> C: DoWork;
+activate C;
+C --> B: WorkDone;
+destroy C;
+B --> A: Request Created;
+deactivate B;
+A --> User: Done;
+deactivate A;
+@enduml
+)
+
