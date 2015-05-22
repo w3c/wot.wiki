@@ -3,7 +3,7 @@
 
 ## Mode of use
 
-We were looking for a tool to exchange the representations in a editable way which in the best case also allows for change tracking. Github wiki and Gravizo in combination with plantUML seem to offer what we were looking for. 
+We were looking for a tool to exchange the representations of the architecture model in a editable way which in the best case also allows for change tracking. Github wiki and [Gravizo](http://www.gravizo.com) in combination with [PlantUML](plantuml.sourceforge.net/) by means of the editor [Planttext](http://www.planttext.com/planttext) seem to do the job. 
 
 Note: Some times the code inside DOT syntax contains chars (e.g., new lines) that the processor isn't able to sent to Gravizo properly, when this happen you can use a converter ([http://www.gravizo.com/#converter](http://www.gravizo.com/#converter)). Use the result as url in your image tag.
 
