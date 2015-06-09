@@ -54,6 +54,12 @@ Sensors -up..> [Event Sources] : sensing;
 @enduml
 )
 
+#### Assumptions on Virtual Instance:
+* Virtual Instance has actions, resources, and event sources.
+* Actions, resources, and event sources contain APIs of a thing and code that how to actuate or sense a thing including protocol binding.
+* A Virtual Instance ties to a real thing.
+* More than one Virtual Instances can be allocated to a WoT Servient.
+* Virtual Instance is instantiated by WoT Servient from script or code (i.e. Device Driver).
 
 ### Real Implementations for legacy devices (e.g. a bluetooth lock)
 
@@ -113,7 +119,7 @@ Sensors -up..> [Event Sources] : sensing;
 )
 
 
-### Servient Side Scripting (related to Device Driver Approach?)
+### Servient Side Scripting 
 
 ![ServientSideScripting](http://g.gravizo.com/g?
 <img src='http://g.gravizo.com/g?
