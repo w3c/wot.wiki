@@ -234,7 +234,7 @@ deactivate A;
 
 ## Thing Data Models
 
-Things are virtual objects that act as proxies for physical and abstract entities. Each thing must have a model for its events, properties and descriptions. This is described using Linked Data expressed e.g. in JSON-LD. The MIME type for thing description language (TDL) implies a default JSON-LD context that defines the bindings to URIs for the vocabulary common to most things.  This can be supplemented with domain specific vocabularies.
+Things are virtual objects that act as proxies for physical and abstract entities. Each thing must have a model for its events, properties and actions. This is described using Linked Data expressed e.g. in JSON-LD. The MIME type for thing description language (TDL) implies a default JSON-LD context that defines the bindings to URIs for the vocabulary common to most things.  This can be supplemented with domain specific vocabularies.
 
 ### Events
 
