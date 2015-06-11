@@ -252,7 +252,7 @@ Properties *may* have additional metadata. One example is whether a property is 
 
 *Question:* should this update event be raised on the thing, or on the property?  If the latter, then we need a means to listen for events on specific properties.
 
-Note that things may have additional metadata.  Changes to this will be notified in essentially the same way as for properties.
+Note that things may have additional metadata.  Changes to this will be notified in essentially the same way as for properties. Examples include the location and owner of a sensor. A running meta datum is true when a thing has been started and reverts to false when it has been stopped.
 
 ### Actions
 
