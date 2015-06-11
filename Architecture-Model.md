@@ -234,7 +234,7 @@ deactivate A;
 
 ## Thing Data Models
 
-Things are virtual objects that act as proxies for physical and abstract entities. Each thing must have a model for its events, properties and actions. This is described using Linked Data expressed e.g. in JSON-LD. The MIME type for thing description language (TDL) implies a default JSON-LD context that defines the bindings to URIs for the vocabulary common to most things.  This can be supplemented with domain specific vocabularies.
+Things are virtual objects that act as proxies for physical and abstract entities. Each thing must have a model for its events, properties and actions. This is described using Linked Data that may be expressed in JSON-LD. The MIME type for the thing description language (TDL) implies a default JSON-LD context that defines the bindings to URIs for the vocabulary common to most things.  This can be supplemented with domain specific vocabularies.
 
 ### Events
 
@@ -251,6 +251,8 @@ Properties *may* have additional metadata. One example is whether a property is 
 **Note** that there may be a lag before a property updates takes effect on the thing being proxied. One case is where a battery operated device spends most of its time asleep to prolong battery life, waking up periodically to listen for messages. The update has to wait until the device next wakes up. Things receive notifications when this has happened (the details depend on the protocol bindings). The notification is exposed as a property update event.
 
 *Question:* should this update event be raised on the thing, or on the property?  If the latter, then we need a means to listen for events on specific properties.
+
+Note that things may have additional metadata.  Changes to this will be notified in essentially the same way as for properties.
 
 ### Actions
 
