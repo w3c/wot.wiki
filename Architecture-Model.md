@@ -250,7 +250,7 @@ Properties *may* have additional metadata. One example is whether a property is 
 
 **Note** that there may be a lag before a property update takes effect on the thing being proxied. One case is where a battery operated device spends most of its time asleep to prolong battery life, waking up periodically to listen for messages. The update has to wait until the device next wakes up. Things receive notifications when this has happened (the details depend on the protocol bindings). The notification is exposed as a property update event.
 
-*Question:* should this update event be raised on the thing, or on the property?  If the latter, then we need a means to listen for events on specific properties.
+*Question:* should this update event be raised on the thing, or on the property?  If the latter, then we need a means to listen for events on specific properties. This is probably platform specific.
 
 Note that things may have additional metadata.  Changes to this will be notified in essentially the same way as for properties. Examples include the location and owner of a sensor. A running meta datum is true when a thing has been started and reverts to false when it has been stopped.
 
