@@ -246,7 +246,7 @@ Each property must have a name and a type. Some common types include number, boo
 
 Streams are a class of object that represent a data stream. Streams *may* have metadata indicating the sampling interval and the time window covered by the sample buffer. Streams *may* provide a means to query the value at a specific time, or to access samples spanning a given time interval. A stream *may* may have multiple channels corresponding to related readings taken at the same time. These channels are numbered or named, and must have types, and may have additional metadata.
 
-Properties *may* have additional metadata. One example is whether a property is writable.  By default properties are readonly. A door, for instance, may have a sensor that detects whether it is open or closed, but no means for software to open or close it -- something that people have to do.
+Properties *may* have additional metadata. One example is whether a property is writable.  By default properties are readonly. A door, for instance, may have a sensor that detects whether it is open or closed, but no means for software to open or close it -- something that people have to do. Another example is where the value space for a property is constrained, e.g. to integers in the range 1 to 10.
 
 **Note** that there may be a lag before a property updates takes effect on the thing being proxied. One case is where a battery operated device spends most of its time asleep to prolong battery life, waking up periodically to listen for messages. The update has to wait until the device next wakes up. Things receive notifications when this has happened (the details depend on the protocol bindings). The notification is exposed as a property update event.
 
