@@ -244,7 +244,7 @@ Each event must have a name and *may* have associated data conforming to the JSO
 
 Each property must have a name and a type. Some common types include number, boolean, string, array, object, stream or thing. Arrays and objects may have subsidiary properties.
 
-Streams are a class of object that represent a data stream. Streams *may* have metadata indicating the sampling interval and the time window covered by the sample buffer. Streams *may* provide a means to query the value at a specific time, or to access samples spanning a given time interval. A stream *may* may have multiple channels corresponding to related readings taken at the same time. These channels are numbered or named, and must have types, and may have additional metadata.
+Streams are a class of object that represent a data stream. Streams *may* have metadata indicating the sampling interval and the time window covered by the sample buffer. Streams *may* provide a means to query the value at a specific time, or to access samples spanning a given time interval. A stream *may* have multiple channels corresponding to related readings taken at the same time. These channels are numbered or named, and must have types, and may have additional metadata.
 
 Properties *may* have additional metadata. One example is whether a property is writable.  By default properties are readonly. A door, for instance, may have a sensor that detects whether it is open or closed, but no means for software to open or close it -- something that people have to do. Another example is where the value space for a property is constrained, e.g. to integers in the range 1 to 10.
 
