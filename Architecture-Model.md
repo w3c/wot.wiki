@@ -238,7 +238,7 @@ Things are virtual objects that act as proxies for physical and abstract entitie
 
 ### Events
 
-Each event must have a name and *may* have associated data conforming to the JSON data model, e.g. a number, boolean, string, array or object.  Arrays and objects may have subsidiary data.
+Each event must have a name and *may* have associated data conforming to the JSON data model, e.g. a number, boolean, string, array or object.  Arrays and objects may have subsidiary data. Scripts can set event listeners.
 
 ### Properties
 
