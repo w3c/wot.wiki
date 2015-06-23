@@ -67,26 +67,36 @@ Sensors -up..> [Event Sources] : sensing;
 ![RealBT](http://g.gravizo.com/g?
 @startuml;
 package "Virtual Lock Instance BT" {;
-LockServientBT - [Locking Event BT] ;
-LockServientBT - [Lock Position, Lock Usage BT] ;
-LockServientBT - [Lock Control BT];
+LockServientBT -down- [Locking Event BT] ;
+LockServientBT -down- [Lock Position, Lock Usage BT] ;
+LockServientBT -down- [Lock Control BT];
 };
 package "BT GW" {;
 BT_V -up- [BT Adapter];
 };
 package "BTLock" {;
-LockIFM - [Lock Position Sensor BT];
-LockIFM - [Lock State BT];
-LockIFM - [Locking Motor BT];
+LockIFM -down- [Lock Position Sensor BT];
+LockIFM -down- [Lock State BT];
+LockIFM -down- [Locking Motor BT];
 BT_L - [LockController];
-LockController - [Locking Motor BT];
-LockController - [Lock Position Sensor BT];
+LockController -down- [Locking Motor BT];
+LockController -down- [Lock Position Sensor BT];
 };
 BT_L -up..> BT_V;
 [Lock Control BT] ..> [BT Adapter];
 [BT Adapter] ..> [Locking Event BT];
 @enduml
 )
+
+#### Behavior of WoT Servient
+* WoT Servient gets a device profile on discovery.
+* WoT Servient invokes a virtual instance and installs a Device Driver (Thing Description) that corresponds to the device profile.
+* WoT Servient exposes APIs of the virtual instance.
+
+#### Assumptions of BT GW
+* BT GW has a media conversion capability such as BLE or Bluetooth 2.1.
+* BT GW accommodates an API such as GATT API, WebBluetooth, or HDP(Health Device Profile) in order to expose functions of a real thing.
+* WoT Servient binds the real thing and the Virtual Instance through the BT GW.
 
 
 
