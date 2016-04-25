@@ -1,15 +1,18 @@
 # Formal Specification of the Protocol Bindings
 
-This wiki page collects the information for action item [16/4/6](https://www.w3.org/WoT/IG/wiki/IG_WebConf).
+This wiki page collects the work-in-progress for action item [16/4/6](https://www.w3.org/WoT/IG/wiki/IG_WebConf).
+The content is purely informational for the action item contributors.
+Once consensus is reached, the proposal will be integrated into the [Current Practices document](http://w3c.github.io/wot/current-practices/wot-practices.html).
 
 ## Resource Model
 
-The common WoT abstraction across multiple protocols is the resource model.
-A resource represents an Interaction Point and is identified and addressed by a URI.
+The common WoT abstraction across multiple protocols is the Resource Model.
+A resource represents an interaction point and is identified and addressed by a URI.
 
 ### Problem
 
-Currently, the interactions on these resources are defined implicitly through the classification of Property, Action, or Event. There is no explicit information how these interactions are preformed and no specification how these interactions are bound to specific protocols.
+Currently, the operations on these resources are defined implicitly through the classification as Property, Action, or Event.
+There is no explicit information how these interactions are preformed and no specification how these interactions are bound to specific protocols.
 
 ### Approach
 
