@@ -58,20 +58,34 @@ Protocol binding specifications then need to map the abstract CRUD(N) operations
 
 ### Bluetooth Low Energy (BLE)
 
-BLE uses the GATT protocol: The interactions are modelled as Services, which contain a number of Characteristics, which in turn have one or more Descriptors and Attribute Values. This structure is purely logicial; internally BLE uses a flat list of Attributes that are addressed by 16-bit Handles.
+BLE uses the GATT protocol: The interactions are modelled as Services, which contain a number of Characteristics, which in turn have a value and one or more Descriptors and Attribute Values (metadata). This structure is purely logical; internally BLE uses a flat list of Attributes that are addressed by 16-bit or 128-bit Handles (UUID). Characteristics can be mapped to properties in the Thing Description. There is not support for actions in BLE.
 
 #### Operation Mapping
 
-* Create: 
-* Read: 
-* Update: 
-* Delete: 
-* Notifiy: 
+* Create: Not supported
+* Read: READ Characteristic (property `read` must be set for the characteristic)
+* Update: WRITE Characteristic (property `write`, `write without response` or `authenticated signed writes` must be set)
+* Delete: Not supported
+* Notifiy: NOTIFY characteristic subscribers (property `notify` must be set)
 
 #### TD Sample
 
 ```
-
+{
+  "@context": ["http://w3c.github.io/wot/w3c-wot-td-context.jsonld"],
+  "@type": "Thing",
+  "name": "MyTemperatureThing",
+  "uris": "gatt://{SERVICE-UUID}/",
+  "encodings": ["JSON"],
+  "properties": [
+    {
+      "name": "temperature",
+      "valueType": "gatt:float64",
+      "writable": false,
+      "hrefs": ["{CHARACTERISTIC-UUID}"]
+    }
+  ]
+}
 ```
 
 ### BACnet
